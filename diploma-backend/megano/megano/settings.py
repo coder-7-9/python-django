@@ -9,13 +9,17 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-
+import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
+BACKEND_DIR = BASE_DIR.parent
+PROJECT_ROOT = BACKEND_DIR.parent
+sys.path.insert(0, str(BASE_DIR))                                  # Для orders и внутренних модулей
+sys.path.insert(0, str(BACKEND_DIR))                               # Чтобы он видел папку products
+sys.path.insert(0, str(PROJECT_ROOT / 'diploma-frontend'))
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -38,7 +42,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'frontend',
-    'products',
+    'products.apps.ProductsConfig',
+    'orders.apps.OrdersConfig',
     'rest_framework',
 ]
 
