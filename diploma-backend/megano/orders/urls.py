@@ -1,11 +1,15 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import OrderViewSet, PaymentAPIView
+from django.urls import path
+from .views import (
+    BasketAPIView,
+    OrderDetailAPIView,
+    OrdersAPIView,
+    PaymentAPIView,
+)
 
-router = DefaultRouter()
-router.register(r'orders', OrderViewSet, basename='orders')
 
 urlpatterns = [
-    path('', include(router.urls)),
-    path('payment/', PaymentAPIView.as_view(), name='payment'),
+    path("basket", BasketAPIView.as_view(), name="basket"),
+    path("orders", OrdersAPIView.as_view(), name="orders"),
+    path("order/<int:pk>", OrderDetailAPIView.as_view(), name="order-detail"),
+    path("payment/<int:pk>", PaymentAPIView.as_view(), name="payment"),
 ]

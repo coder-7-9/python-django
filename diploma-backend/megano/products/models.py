@@ -1,30 +1,35 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
 
+
 class Category(models.Model):
     """Модель категории товаров"""
-    name = models.CharField(max_length=100, verbose_name="Название категории")
+    title = models.CharField(max_length=100, verbose_name="Название категории")
     slug = models.SlugField(max_length=100, unique=True, verbose_name="Slug")
     image = models.ImageField(upload_to="categories/", blank=True, null=True, verbose_name="Изображение")
-
-    class Meta:
-        verbose_name = "Категория"
-        verbose_name_plural = "Категории"
+    parent = models.ForeignKey(
+        'self',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='subcategories',
+    )
+    is_deleted = models.BooleanField(default=False, verbose_name="Удалена")
 
     def __str__(self):
-        return self.name
+        return self.title
 
 
 class Specification(models.Model):
-    """Общие характеристики (Материал, Вес)"""
-    name = models.CharField(max_length=100, verbose_name="Название характеристики")
-    
-    class Meta:
-        verbose_name = "Характеристика"
-        verbose_name_plural = "Характеристики"
-
-    def __str__(self):
-        return self.name
+    FILTER_TYPES = (
+        ("select", "Выпадающий список"),
+        ("checkbox", "Галочка"),
+        ("text", "Текст"),
+    )
+    title = models.CharField(max_length=100, verbose_name="Название характеристики")
+    filter_type = models.CharField(
+        max_length=20, choices=FILTER_TYPES, default="text", verbose_name="Тип фильтра"
+    )
 
 
 class Product(models.Model):
@@ -32,7 +37,7 @@ class Product(models.Model):
     category = models.ForeignKey(
         Category, on_delete=models.CASCADE, related_name="products", verbose_name="Категория"
     )
-    name = models.CharField(max_length=255, verbose_name="Название товара")
+    title = models.CharField(max_length=255, verbose_name="Название товара")
     manufacturer = models.CharField(max_length=100, verbose_name="Производитель", blank=True)
     description = models.TextField(verbose_name="Краткое описание товара", blank=True)
     full_description = models.TextField(verbose_name="Полное описание товара", blank=True)
@@ -42,21 +47,21 @@ class Product(models.Model):
     stock = models.PositiveIntegerField(default=0, verbose_name="Остаток на складе")
     image = models.ImageField(upload_to="products/", blank=True, null=True, verbose_name="Изображение")
     
-    # Счётчики для быстрой сортировки
-    rating = models.DecimalField(default=0.0, max_digits=3, decimal_places=2, verbose_name="Средний рейтинг")
-    reviews_count = models.PositiveIntegerField(default=0, verbose_name="Количество отзывов")
     sales_count = models.PositiveIntegerField(default=0, verbose_name="Популярность (продажи)")
     
     is_limited = models.BooleanField(default=False, verbose_name="Лимитированное издание")
     is_banner = models.BooleanField(default=False, verbose_name="Показывать в баннерах")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата добавления")
-
-    class Meta:
-        verbose_name = "Товар"
-        verbose_name_plural = "Товары"
-
+    is_deleted = models.BooleanField(default=False, verbose_name="Удалён")
+    
     def __str__(self):
-        return self.name
+        return self.title
+
+
+class ProductImage(models.Model):
+    """Картинки"""
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images", verbose_name="Товар")
+    image = models.ImageField(upload_to="products/images/", verbose_name="Изображение")
 
 
 class ProductSpecification(models.Model):
@@ -65,9 +70,8 @@ class ProductSpecification(models.Model):
     spec = models.ForeignKey(Specification, on_delete=models.CASCADE, verbose_name="Характеристика")
     value = models.CharField(max_length=255, verbose_name="Значение")
 
-    class Meta:
-        verbose_name = "Характеристика товара"
-        verbose_name_plural = "Характеристики товара"
+    def __str__(self):
+        return f"{self.spec.title}: {self.value}"
 
 
 class Review(models.Model):
@@ -75,13 +79,11 @@ class Review(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="reviews", verbose_name="Товар")
     author_name = models.CharField(max_length=100, verbose_name="Имя автора")
     text = models.TextField(verbose_name="Текст отзыва")
-    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
-    created_at = models.DateTimeField(auto_now_add=True)
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], verbose_name="Оценка")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
     class Meta:
-        verbose_name = "Отзыв"
-        verbose_name_plural = "Отзывы"
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Отзыв от {self.author_name} на {self.product.name}"
+        return f"Отзыв от {self.author_name} на {self.product.title}"

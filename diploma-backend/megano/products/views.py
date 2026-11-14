@@ -33,3 +33,64 @@ class CatalogAPIView(APIView):
         # 4. Пропускаем через сериализатор и отдаем фронтенду
         serializer = ProductShortSerializer(queryset, many=True)
         return Response({"items": serializer.data}, status=status.HTTP_200_OK)
+
+
+from django.shortcuts import get_object_or_404
+from .models import Category, Review
+from .serializers import CategorySerializer, ProductFullSerializer, ReviewSerializer
+
+
+class CategoriesAPIView(APIView):
+    def get(self, request):
+        categories = Category.objects.filter(parent__isnull=True).prefetch_related(
+            "subcategories"
+        )
+        serializer = CategorySerializer(categories, many=True)
+        return Response(serializer.data)
+
+
+class PopularProductsAPIView(APIView):
+    def get(self, request):
+        products = Product.objects.order_by("-sales_count")[:8]
+        serializer = ProductShortSerializer(products, many=True)
+        return Response(serializer.data)
+
+
+class LimitedProductsAPIView(APIView):
+    def get(self, request):
+        products = Product.objects.filter(is_limited=True)[:16]
+        serializer = ProductShortSerializer(products, many=True)
+        return Response(serializer.data)
+
+
+class BannersAPIView(APIView):
+    def get(self, request):
+        products = Product.objects.filter(is_banner=True)[:3]
+        serializer = ProductShortSerializer(products, many=True)
+        return Response(serializer.data)
+
+
+class ProductDetailAPIView(APIView):
+    def get(self, request, pk):
+        product = get_object_or_404(Product, pk=pk)
+        serializer = ProductFullSerializer(product)
+        return Response(serializer.data)
+
+
+class ProductReviewAPIView(APIView):
+    def post(self, request, pk):
+        product = get_object_or_404(Product, pk=pk)
+        Review.objects.create(
+            product=product,
+            author_name=request.data.get("author", "Аноним"),
+            text=request.data.get("text", ""),
+            rating=request.data.get("rate", 5),
+        )
+        reviews = product.reviews.all()
+        serializer = ReviewSerializer(reviews, many=True)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+class TagsAPIView(APIView):
+    def get(self, request):
+        return Response([], status=status.HTTP_200_OK)

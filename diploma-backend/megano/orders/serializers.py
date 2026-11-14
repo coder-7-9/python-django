@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+
 class PaymentValidationSerializer(serializers.Serializer):
     account_number = serializers.CharField(max_length=8, min_length=1)
 
