@@ -1,12 +1,6 @@
 from django.db.models import Avg
 from rest_framework import serializers
-from .models import (
-    Category,
-    Product,
-    ProductImage,
-    ProductSpecification,
-    Review,
-)
+from .models import Category, Product, ProductImage, ProductSpecification, Review
 
 
 class ProductImageSerializer(serializers.ModelSerializer):
@@ -35,34 +29,27 @@ class ProductShortSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = [
-            "id",
-            "category",
-            "price",
-            "count",
-            "date",
-            "title",
-            "description",
-            "freeDelivery",
-            "images",
-            "tags",
-            "reviews",
-            "rating",
-        ]
+        fields = ["id", "category", "price", "count", "date", "title", "description", "freeDelivery", "images", "tags", "reviews", "rating"]
 
     def get_reviews(self, obj):
+        if hasattr(obj, "reviews_count"):
+            return obj.reviews_count
         return obj.reviews.count()
 
     def get_rating(self, obj):
-        avg_rating = obj.reviews.aggregate(Avg("rating"))["rating__avg"]
-        return round(avg_rating, 1) if avg_rating else 0
+        if hasattr(obj, "average_rating"):
+            average = obj.average_rating
+        else:
+            average = obj.reviews.aggregate(Avg("rating"))["rating__avg"]
+        return round(average or 0, 1)
 
     def get_freeDelivery(self, obj):
-        # Заглушка
+        # заглушка
         return obj.price >= 2000
 
     def get_tags(self, obj):
         return []
+
 
 class SubcategorySerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
@@ -96,15 +83,14 @@ class ProductSpecificationSerializer(serializers.ModelSerializer):
 
 
 class ReviewSerializer(serializers.ModelSerializer):
-    author = serializers.CharField(source="author_name")
-    date = serializers.DateTimeField(
-        source="created_at", format="%Y-%m-%d %H:%M", read_only=True
-    )
-    rate = serializers.IntegerField(source="rating")
+    author = serializers.CharField(source="author_name", read_only=True)
+    email = serializers.EmailField(read_only=True)
+    date = serializers.DateTimeField(source="created_at", format="%Y-%m-%d %H:%M", read_only=True)
+    rate = serializers.IntegerField(source="rating", min_value=1, max_value=5)
 
     class Meta:
         model = Review
-        fields = ["author", "text", "rate", "date"]
+        fields = ["author", "email", "text", "rate", "date"]
 
 
 class ProductFullSerializer(ProductShortSerializer):
@@ -113,7 +99,4 @@ class ProductFullSerializer(ProductShortSerializer):
     reviews = ReviewSerializer(many=True, read_only=True)
 
     class Meta(ProductShortSerializer.Meta):
-        fields = ProductShortSerializer.Meta.fields + [
-            "fullDescription",
-            "specifications",
-        ]
+        fields = ProductShortSerializer.Meta.fields + ["fullDescription", "specifications"]

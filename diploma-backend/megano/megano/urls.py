@@ -19,17 +19,20 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
+from orders.views import payment_redirect_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('payment/<int:pk>/', payment_redirect_view, name='payment-redirect'),
     path('api/', include('orders.urls')),
     path('api/', include('products.urls')),
     path('api/', include('accounts.urls')),
     path('profile', TemplateView.as_view(template_name='frontend/profile.html')),
     path('profile/', TemplateView.as_view(template_name='frontend/profile.html')),
+    path('history-order', TemplateView.as_view(template_name='frontend/historyorder.html')),
+    path('order-detail/<int:id>', TemplateView.as_view(template_name='frontend/oneorder.html')),
     path('', include('frontend.urls')),
 ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-

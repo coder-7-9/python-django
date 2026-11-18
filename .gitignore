@@ -3,23 +3,35 @@ venv/
 .venv/
 env/
 
-# Скомпилированные файлы Python
+# Скомпилированные файлы Python и сборки пакетов
 __pycache__/
 *.py[cod]
 *$py.class
 *.pyc
+*.egg-info/
+build/
+dist/
 
 # Локальная база данных SQLite
 *.sqlite3
+*.sqlite3-journal
 db.sqlite3
 
 # Секретные ключи и локальные настройки
 .env
+.env.*
+!.env.example
+
+# Логи и временные файлы Django
+*.log
+local_settings.py
 
 # Системные файлы macOS и редакторов кода
 .DS_Store
+.AppleDouble
+.LSOverride
 .vscode/
 .idea/
-
-# Загружаемые пользователями файлы (медиа)
-media/
+*.swp
+*.swo
+.mypy_cache/

@@ -1,0 +1,392 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$i29oxgpsStzUGm2IlKICxE$AesGDrJm5uuYB9JiRCNs9hx+TICUVEWguOm3YUxPic8=",
+    "last_login": "2026-11-18T15:39:33.809Z",
+    "is_superuser": true,
+    "username": "aaa",
+    "first_name": "",
+    "last_name": "",
+    "email": "ghjk@mail.ru",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-12T13:40:11.179Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$G8HotIKjS3WsftwaUl0Vnm$R5wCErLQVVL64ov4jP4/eHHGpP9vSakamAm0dk3ED8s=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "buyer",
+    "first_name": "",
+    "last_name": "",
+    "email": "buyer@mail.ru",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-18T16:21:52.773Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "full_name": "Елена Александровна Петрова",
+    "phone": "6576879",
+    "avatar": "avatars/Снимок_экрана_2026-09-24_в_7.15.29_PM.png"
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "full_name": "Тестовый Покупатель",
+    "phone": "+79991234567",
+    "avatar": ""
+  }
+},
+{
+  "model": "products.category",
+  "pk": 1,
+  "fields": {
+    "title": "Компьютеры",
+    "slug": "kompyutery",
+    "image": "categories/Снимок_экрана_2026-11-12_в_9.41.48_PM.png",
+    "parent": null,
+    "is_deleted": false
+  }
+},
+{
+  "model": "products.category",
+  "pk": 2,
+  "fields": {
+    "title": "Смартфоны",
+    "slug": "smartfony",
+    "image": "categories/Снимок_экрана_2026-11-12_в_9.43.08_PM.png",
+    "parent": null,
+    "is_deleted": false
+  }
+},
+{
+  "model": "products.specification",
+  "pk": 1,
+  "fields": {
+    "title": "цвет",
+    "filter_type": "text"
+  }
+},
+{
+  "model": "products.specification",
+  "pk": 2,
+  "fields": {
+    "title": "камера",
+    "filter_type": "text"
+  }
+},
+{
+  "model": "products.specification",
+  "pk": 3,
+  "fields": {
+    "title": "вес",
+    "filter_type": "text"
+  }
+},
+{
+  "model": "products.specification",
+  "pk": 4,
+  "fields": {
+    "title": "оперативня память",
+    "filter_type": "text"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "title": "компьютер 1",
+    "manufacturer": "самсунг",
+    "description": "Настольный ПК",
+    "full_description": "• Настольный ПК. Классический вариант с отдельным системным блоком, который легко модернизировать и ремонтировать.\r\n• Ноутбук. Портативный компьютер, где экран, клавиатура и начинка объединены в одном складном корпусе с аккумулятором.\r\n• Моноблок. Компьютер, у которого все внутренние компоненты встроены в корпус монитора.",
+    "price": "100.00",
+    "stock": 0,
+    "image": "products/Снимок_экрана_2026-11-12_в_9.46.23_PM.png",
+    "sales_count": 2,
+    "is_limited": false,
+    "is_banner": false,
+    "created_at": "2026-11-12T13:50:23.430Z",
+    "is_deleted": false,
+    "sort_index": 0
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "category": 2,
+    "title": "телефон 1",
+    "manufacturer": "аппл",
+    "description": "цвуыкпверо",
+    "full_description": "укпеыкуцпырворкпу\r\nрпупрновыуперв\r\nпуроьпурнв\r\nпервоыуперы\r\nперыкупреытофц",
+    "price": "400000.00",
+    "stock": 6,
+    "image": "products/Снимок_экрана_2026-11-12_в_9.46.19_PM.png",
+    "sales_count": 3,
+    "is_limited": false,
+    "is_banner": false,
+    "created_at": "2026-11-12T13:56:59.524Z",
+    "is_deleted": false,
+    "sort_index": 0
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "title": "компьютер 2",
+    "manufacturer": "микрософт",
+    "description": "ипрвыф",
+    "full_description": "рвтыек]умиктеонцрфкпеиптныиеитеунгнгшльотримпиолбдюждблотри\r\nтрипиртобрдюожбьтииптрорблдюжблтимвпиртоплшрдлпо\r\nлбьотрипмиртоьпбр• Процессор (CPU). Главный вычислительный модуль, который выполняет команды программ и управляет остальными устройствами. Подробнее об архитектуре и роли узлов можно прочитать в руководстве от DigitalRazor.\r\n• Материнская плата. Основная печатная плата, которая объединяет все комплектующие и обеспечивает обмен данными между ними.\r\n• Оперативная память (ОЗУ). Быстрое временное хранилище для данных и программ, с которыми компьютер работает прямо сейчас. При выключении питания информация из ОЗУ стирается.\r\n• Накопители (SSD и HDD). Устройства для долговременного хранения файлов, операционной системы и установленных программ.\r\n• Видеокарта (GPU). Компонент, который обрабатывает графику и формирует изображение для вывода на экран.",
+    "price": "300.00",
+    "stock": 4,
+    "image": "products/Снимок_экрана_2026-11-12_в_9.46.09_PM.png",
+    "sales_count": 4,
+    "is_limited": false,
+    "is_banner": false,
+    "created_at": "2026-11-12T13:58:00.718Z",
+    "is_deleted": false,
+    "sort_index": 0
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "category": 2,
+    "title": "телефон 2",
+    "manufacturer": "хуавэй",
+    "description": "ччерный с кнопкми",
+    "full_description": "аботает прямо сейчас. При выключении питания информация из ОЗУ стирается.\r\n• Накопители (SSD и HDD). Устройства для долговременного хранения файлов, операционной системы и установленных программ.\r\n• Видеокарта (GPU). Компонент, который обрабатывает графику и формирует изображение для вывода на экран.",
+    "price": "888.00",
+    "stock": 1,
+    "image": "products/Снимок_экрана_2026-11-12_в_9.43.08_PM.png",
+    "sales_count": 1,
+    "is_limited": false,
+    "is_banner": false,
+    "created_at": "2026-11-12T13:59:16.631Z",
+    "is_deleted": true,
+    "sort_index": 0
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9.46.19_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9.46.09_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 3,
+  "fields": {
+    "product": 1,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9.46.23_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 4,
+  "fields": {
+    "product": 2,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9_nXctxr2.46.23_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 5,
+  "fields": {
+    "product": 2,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9_Vs14rGL.46.23_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 6,
+  "fields": {
+    "product": 2,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9_3YWw9xL.46.23_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 7,
+  "fields": {
+    "product": 3,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9_C1kXLPy.46.09_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 8,
+  "fields": {
+    "product": 3,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9_B9xy9Rl.46.09_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 9,
+  "fields": {
+    "product": 4,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9.43.08_PM.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 10,
+  "fields": {
+    "product": 4,
+    "image": "products/images/Снимок_экрана_2026-11-12_в_9_CEm1X1n.43.08_PM.png"
+  }
+},
+{
+  "model": "products.productspecification",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "spec": 1,
+    "value": "серый"
+  }
+},
+{
+  "model": "products.productspecification",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "spec": 2,
+    "value": "3 мп"
+  }
+},
+{
+  "model": "products.productspecification",
+  "pk": 3,
+  "fields": {
+    "product": 1,
+    "spec": 3,
+    "value": "100 гр"
+  }
+},
+{
+  "model": "products.productspecification",
+  "pk": 4,
+  "fields": {
+    "product": 1,
+    "spec": 4,
+    "value": "2 гб"
+  }
+},
+{
+  "model": "products.productspecification",
+  "pk": 5,
+  "fields": {
+    "product": 2,
+    "spec": 2,
+    "value": "20 мп"
+  }
+},
+{
+  "model": "products.productspecification",
+  "pk": 6,
+  "fields": {
+    "product": 3,
+    "spec": 3,
+    "value": "200"
+  }
+},
+{
+  "model": "products.productspecification",
+  "pk": 7,
+  "fields": {
+    "product": 4,
+    "spec": 1,
+    "value": "фиолетоывый"
+  }
+},
+{
+  "model": "products.review",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "author_name": "Пабло",
+    "email": "",
+    "text": "хороший рабоотет",
+    "rating": 5,
+    "created_at": "2026-11-12T14:00:04.724Z"
+  }
+},
+{
+  "model": "products.review",
+  "pk": 2,
+  "fields": {
+    "product": 2,
+    "author_name": "fabio",
+    "email": "",
+    "text": "i like it",
+    "rating": 4,
+    "created_at": "2026-11-12T14:00:27.236Z"
+  }
+},
+{
+  "model": "products.review",
+  "pk": 3,
+  "fields": {
+    "product": 4,
+    "author_name": "yokko",
+    "email": "",
+    "text": "not super good",
+    "rating": 3,
+    "created_at": "2026-11-12T14:00:44.357Z"
+  }
+},
+{
+  "model": "products.review",
+  "pk": 4,
+  "fields": {
+    "product": 3,
+    "author_name": "yyy",
+    "email": "",
+    "text": "broken",
+    "rating": 1,
+    "created_at": "2026-11-12T14:00:55.931Z"
+  }
+},
+{
+  "model": "orders.deliverysettings",
+  "pk": 1,
+  "fields": {
+    "express_price": "500.00",
+    "free_delivery_threshold": "2000.00",
+    "standard_delivery_price": "200.00"
+  }
+}
+]
