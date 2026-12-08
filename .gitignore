@@ -35,3 +35,4 @@ local_settings.py
 *.swp
 *.swo
 .mypy_cache/
+python_django_diploma/
